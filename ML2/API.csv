@@ -1,0 +1,24 @@
+import requests
+import pandas as pd
+import time
+
+
+API_KEY = "YOUR_API_KEY"
+city = "Mumbai"
+url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}"
+
+
+rows = []
+
+
+for _ in range(5):
+data = requests.get(url).json()
+rows.append([
+time.time(),
+data['main']['temp'],
+data['main']['humidity']
+])
+time.sleep(5)
+
+
+pd.DataFrame(rows, columns=["Timestamp", "Temp", "Humidity"]).to_csv("weather_data.csv")

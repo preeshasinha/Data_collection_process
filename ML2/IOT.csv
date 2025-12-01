@@ -1,0 +1,18 @@
+import Adafruit_DHT
+import time
+import csv
+
+
+sensor = Adafruit_DHT.DHT11
+pin = 4
+
+
+with open("temperature_data.csv", "w", newline="") as f:
+writer = csv.writer(f)
+writer.writerow(["Timestamp", "Temperature", "Humidity"])
+
+
+while True:
+humidity, temperature = Adafruit_DHT.read(sensor, pin)
+writer.writerow([time.time(), temperature, humidity])
+time.sleep(2)
